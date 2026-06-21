@@ -1,0 +1,151 @@
+Topic:Searching and Sorting
+#include<stdio.h>
+//----------------------------------------------------------------
+//Problem 1- FIND STUDENT ROLL NUMBER(LINEAR SEARCH)
+//----------------------------------------------------------------
+int main(){
+    int N,x,i;
+    if(scanf("%d",&N)!=1) return 0;
+    int arr[N];
+    for(int j=0;j<N;j++){
+        if(scanf("%d",&arr[j])!=1) 
+        return 0;
+    }
+    if(scanf("%d",&X)!=1)
+    return 0;
+    int found=-1;
+    for(i=0;i<N;i++){
+        if(X==arr[i]){
+        found=i;
+        break;
+            
+        }
+    }
+    if (found!=-1){
+        printf("Found at index %d\n",found);
+    }
+    else{
+        printf("Not Found\n");
+    }
+    return 0;
+}
+
+//----------------------------------------------------------------
+//Problem 2-SEARCH PRODUCT ID (BINARY SEARCH)
+//----------------------------------------------------------------
+#include <stdio.h>
+int main() {
+    int N,target,high,mid,low=0,flag=0;
+    if(scanf("%d",&N)!=1)
+    return 0;
+    if(scanf("%d",&target)!=1)
+    return 0;
+    int prod[N];
+    for(int i=0;i<N;i++){
+        if(scanf("%d",&prod[i])!=1)
+        return 0;
+    }
+    high=N-1;
+    while(low<=high){
+        mid=(low+high)/2;
+        if(prod[mid]==target){
+            flag=1;
+            break;
+        }
+    if(target>prod[mid])
+    low=mid+1;
+    else
+    high=mid-1;
+    }
+    if(flag!=1)
+    printf("\n Product Available");
+    else
+    printf("\n Product Not Available");
+    return 0;
+}
+//----------------------------------------------------------------
+//Problem 3-AVERAGE EXAM SCORES (BUBBLE SORT)
+//----------------------------------------------------------------
+#include <stdio.h>
+int main() {
+    int N,target;
+    if(scanf("%d",&N)!=1)
+    return 0;
+    if(scanf("%d",&target)!=1)
+    return 0;
+    int res[N];
+    for(int i=0;i<N-1;i++){
+        if(scanf("%d",&res[i])!=1)
+        return 0;
+    }
+    for(int i=0;i<N-1;i++){
+        for(int j=0;j<N-i-1;j++){
+            if(res[j]>res[j+1]){
+                int temp=res[j];
+                res[j]=res[j+1];
+                res[j+1]=temp;
+            }
+        }
+    }
+    for(int i=0;i<N;i++){
+        printf("%d \t",res[i]);
+    }
+    printf("\n");
+    return 0;
+}
+
+//----------------------------------------------------------------
+//Problem 4-ARRANGE LIBRARY BOOK NUMBERS (INSERTION SORT)
+//----------------------------------------------------------------
+#include <stdio.h>
+int main() {
+    int N;
+    if(scanf("%d",&N)!=1)
+    return 0;
+    int res[N];
+    for(int i=0;i<N;i++){
+        if(scanf("%d",&res[i])!=1)
+        return 0;
+    }
+   int key , k;
+   for(int j=1;j< N;j++){
+       key=res[j];
+       k=j-1;
+       while(k>=0 && key<res[k]){
+           res[k+1]=res[k];
+           k=k-1;
+       }
+       res[k+1]=key;
+   }
+   
+    for(int i=0;i<N;i++){
+        printf("%d \t",res[i]);
+    }
+    printf("\n");
+    return 0;
+}
+
+//----------------------------------------------------------------
+//Problem 5-RANK PLAYERS BY SCORE (SELECTION SORT)
+//----------------------------------------------------------------
+#include <stdio.h>
+int main() {
+    int N,mid;
+    if(scanf("%d",&N)!=1)
+    return 0;
+    int scores[N];
+    for(int i=0;i<N;i++){
+        if(scanf("%d",&scores[i])!=1)
+        return 0;
+    }
+   for(int j=0;j<N-1;j++){
+       mid=j;
+       for(int k=j+1;k<N;k++){
+           if(scores[k]<scores[mid]){
+               mid=k;
+           }
+       }
+       int temp=scores[mid];
+       scores[mid]=scores[j];
+       scores[j]=temp;
+   }
